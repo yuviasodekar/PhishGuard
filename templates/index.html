@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <title>PhishGuard | SOC Threat Intel</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <header class="cyber-header">
+        <div class="header-left">
+            <i data-lucide="shield-alert" class="logo-icon"></i>
+            <h1>PHISHGUARD</h1>
+        </div>
+        <div id="theme-toggle" class="glow-toggle"><i data-lucide="sun" id="theme-icon"></i></div>
+    </header>
+
+    <main class="container">
+        <div class="stats-container">
+            <div class="stat-box">
+                <span class="stat-value">4</span>
+                <span class="stat-title">DETECTION VECTORS</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-value">20+</span>
+                <span class="stat-title">SIGNAL CHECKS</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-value">10</span>
+                <span class="stat-title">CATEGORIES</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-value">89.2%</span>
+                <span class="stat-title">ACCURACY TEST</span>
+            </div>
+        </div>
+
+        <nav class="scan-nav">
+            <div class="nav-item active" onclick="setType('url', this)"><i data-lucide="globe"></i><span>URL SCAM</span></div>
+            <div class="nav-item" onclick="setType('email', this)"><i data-lucide="mail"></i><span>EMAIL SCAM</span></div>
+            <div class="nav-item" onclick="setType('sms', this)"><i data-lucide="smartphone"></i><span>SMS SCAM</span></div>
+            <div class="nav-item" onclick="setType('job', this)"><i data-lucide="briefcase"></i><span>JOB SCAM</span></div>
+        </nav>
+
+        <section class="terminal-card">
+            <textarea id="main-input" placeholder="READY TO SCAN..."></textarea>
+            <button id="analyze-btn" class="cyber-btn">ANALYZE</button>
+        </section>
+
+        <section id="results-area" class="hidden">
+            <div class="results-grid">
+                <div class="cyber-box">
+                    <span class="label">PHISHING PROBABILITY</span>
+                    <div class="progress-circle red">
+                        <svg viewBox="0 0 36 36">
+                            <path class="bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                            <path id="prob-ring" class="bar" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                        </svg>
+                        <h2 id="prob-val">0%</h2>
+                    </div>
+                </div>
+
+                <div class="cyber-box">
+                    <span class="label">TRUST SCORE</span>
+                    <div class="progress-circle green">
+                        <svg viewBox="0 0 36 36">
+                            <path class="bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                            <path id="trust-ring" class="bar" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                        </svg>
+                        <h2 id="trust-val">0</h2>
+                    </div>
+                </div>
+
+                <div class="cyber-box">
+                    <span class="label">SCAM TYPE</span>
+                    <h3 id="cat-val">ANALYZING...</h3>
+                    <div class="category-status" id="status-line"></div>
+                </div>
+            </div>
+
+            <!-- Info Grid: Threat Heatmap + Security Tips Side by Side -->
+            <div class="info-grid">
+                <!-- THREAT HEATMAP -->
+                <div class="cyber-card heatmap">
+                    <h3><i data-lucide="activity"></i> THREAT HEATMAP</h3>
+
+                    <div class="threat-row">
+                        <span>Urgency Tactics</span>
+                        <div class="bar"><div id="bar-urgency" class="fill"></div></div>
+                        <span id="val-urgency">0%</span>
+                    </div>
+
+                    <div class="threat-row">
+                        <span>Financial Fraud</span>
+                        <div class="bar"><div id="bar-financial" class="fill"></div></div>
+                        <span id="val-financial">0%</span>
+                    </div>
+
+                    <div class="threat-row">
+                        <span>Credential Theft</span>
+                        <div class="bar"><div id="bar-credential" class="fill"></div></div>
+                        <span id="val-credential">0%</span>
+                    </div>
+
+                    <div class="threat-row">
+                        <span>Threat Language</span>
+                        <div class="bar"><div id="bar-language" class="fill"></div></div>
+                        <span id="val-language">0%</span>
+                    </div>
+
+                    <div class="threat-row">
+                        <span>URL Security</span>
+                        <div class="bar"><div id="bar-url" class="fill warning"></div></div>
+                        <span id="val-url">0%</span>
+                    </div>
+
+                    <div class="threat-row">
+                        <span>Manipulation</span>
+                        <div class="bar"><div id="bar-manipulation" class="fill"></div></div>
+                        <span id="val-manipulation">0%</span>
+                    </div>
+                </div>
+
+                <!-- SECURITY TIPS -->
+                <div class="cyber-card">
+                    <h3><i data-lucide="shield-check"></i> SECURITY TIPS</h3>
+                    <ul id="tips-list" style="list-style: none; padding: 0;"></ul>
+                </div>
+            </div>
+
+            <!-- Signals & Explanation -->
+            <div class="info-grid">
+                <div class="cyber-card"><h3><i data-lucide="zap"></i> THREAT SIGNALS</h3><div id="signals-box"></div></div>
+                <div class="cyber-card"><h3><i data-lucide="cpu"></i> AI EXPLANATION</h3><p id="explanation-text"></p></div>
+            </div>
+        </section>
+
+        <section class="cyber-card history">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid var(--border);">
+                <h3><i data-lucide="history"></i> SYSTEM LOGS</h3>
+                <i data-lucide="trash-2" onclick="clearHistory()" style="cursor:pointer; color:var(--danger); margin-bottom: 10px;"></i>
+            </div>
+            <div id="history-log"></div>
+        </section>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
+
